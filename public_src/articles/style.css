@@ -18,10 +18,10 @@
       "footer"
     ;
     justify-content: center;
-    width: 100vw;
+    width: 100%;
 
-    padding-left: 10vw;
-    padding-right: 10vw;
+    /* padding-left: 10vw; */
+    /* padding-right: 10vw; */
 
     @media (width <=768px) {
       padding-left: 0px;
@@ -150,12 +150,25 @@
             padding-left: 1px;
             padding-right: 1px;
 
-            max-block-size: 8lh;
+            max-block-size: 9lh;
             overflow: hidden;
             display: -webkit-box;
             -webkit-box-orient: vertical;
-            -webkit-line-clamp: 6;
-            line-clamp: 6;
+            -webkit-line-clamp: 9;
+            line-clamp: 9;
+
+            @media (width <=768px) {
+              max-block-size: 5lh;
+              -webkit-line-clamp: 5;
+              line-clamp: 5;
+            }
+
+            @media (width >=1150px) {
+              max-block-size: 9lh;
+              -webkit-line-clamp: 9;
+              line-clamp: 9;
+            }
+
           }
         }
 
@@ -295,6 +308,31 @@
   font-style: normal;
 }
 
+/* AUTHOR: [rektdeckard](https://github.com/rektdeckard) */
+/* LICENSED UNDER: [SIL Open Font License (OFL)](https://openfontlicense.org/open-font-license-official-text/) */
+/* AVAILABLE ON [https://departuremono.com/](departuremono.com) */
+@font-face {
+  font-family: 'DepartureMono';
+  src: url('https://static.davicompai.com/DepartureMono-Regular.woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+code {
+  --font-multiply-value: 1.5;
+  font-family: 'DepartureMono', monospace;
+  font-size: calc(11px * var(--font-multiply-value));
+  line-height: calc(14px * var(--font-multiply-value));
+
+  @media (width <=768px) {
+    --font-multiply-value: 1.4
+  }
+
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+  image-rendering: pixelated;
+}
+
 p,
 label,
 input,
@@ -319,8 +357,6 @@ blockquote,
 details,
 summary,
 dialog,
-pre,
-code,
 kbd,
 samp,
 var,
