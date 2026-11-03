@@ -1,7 +1,15 @@
 :root {
+  * {
+    box-sizing: border-box;
+  }
+
   @media (width <=768px) {
     /* --cap_height: cap-height 0.8; */
     --multiply_font_size: calc(16/12);
+  }
+
+  html {
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -10,14 +18,19 @@
     header,
     footer {
       @media (width <=768px) {
-        width: calc(100vw - 12px);
+        width: calc(100vw - 24px);
       }
+    }
+
+    main {
+      width: 100%;
     }
 
     main {
 
       article {
         width: fit-content;
+        max-width: 100%;
         container-type: normal;
 
         margin-left: auto;
