@@ -22,6 +22,105 @@
     </div>
   </article>
 
+  <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.12.0/styles/default.min.css">
+  <script src="https://unpkg.com/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/styles/stackoverflow-light.min.css">
+
+  <script>
+    <!-- ai generated -->
+    (function() {
+      // 1. Configuration
+      const CDN_BASE = 'https://unpkg.com/@highlightjs/cdn-assets@11.12.0/languages/';
+      // Keep track of languages we've already requested to avoid duplicate <script> tags
+      const loadedLanguages = new Set();
+
+      // 2. Helper: Extract language from a code block
+      function getLanguageFromBlock(block) {
+        // Look for classes like "language-python" or "lang-js"
+        const classList = block.className.split(/\s+/);
+        for (const cls of classList) {
+          const match = cls.match(/^(?:language|lang)-(.+)$/);
+          if (match) return match[1].toLowerCase();
+        }
+        return null;
+      }
+
+      // 3. Helper: Dynamically load a language script
+      function loadLanguage(lang) {
+        if (loadedLanguages.has(lang)) {
+          return Promise.resolve(); // Already loading or loaded
+        }
+        loadedLanguages.add(lang);
+
+        return new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = `${CDN_BASE}${lang}.min.js`;
+          script.onload = () => {
+            // The script registers the language automatically upon loading
+            resolve();
+          };
+          script.onerror = () => {
+            console.warn(`Could not load highlight.js language: ${lang}`);
+            loadedLanguages.delete(lang); // Allow retry if needed
+            reject(new Error(`Failed to load ${lang}`));
+          };
+          document.head.appendChild(script);
+        });
+      }
+
+      // 4. Helper: Highlight a single block (or fallback to auto-detection)
+      function highlightBlock(block, lang) {
+        if (lang && hljs.getLanguage(lang)) {
+          // Language is loaded and supported: highlight with it
+          hljs.highlightElement(block);
+        } else {
+          // No language class, or language failed to load: use auto-detection
+          hljs.highlightElement(block);
+        }
+      }
+
+      // 5. Main function: Process all code blocks on the page
+      async function highlightAllDynamic() {
+        const blocks = document.querySelectorAll('pre code');
+        const loadPromises = [];
+
+        for (const block of blocks) {
+          const lang = getLanguageFromBlock(block);
+
+          if (lang) {
+            // If the language is already available, highlight immediately
+            if (hljs.getLanguage(lang)) {
+              highlightBlock(block, lang);
+            } else {
+              // Otherwise, queue a dynamic load, then highlight
+              loadPromises.push(
+                loadLanguage(lang)
+                  .then(() => highlightBlock(block, lang))
+                  .catch(() => {
+                    // If loading fails, still attempt auto-highlight
+                    highlightBlock(block, null);
+                  })
+              );
+            }
+          } else {
+            // No explicit language class: let highlight.js auto-detect
+            highlightBlock(block, null);
+          }
+        }
+
+        // Wait for all dynamic language loads to finish
+        await Promise.all(loadPromises);
+      }
+
+      // 6. Run when the DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', highlightAllDynamic);
+      } else {
+        highlightAllDynamic();
+      }
+    })();
+  </script>
+
 {% endblock %}
 
 
