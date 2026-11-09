@@ -15,3 +15,6 @@
 - [ ] tentar mover o easy mde para o servidor local
 - [ ] adicionar suporte a receber imagens
 - [ ] adicionar filtragem por lingua + forma de identificar cada lingua
+- [ ] compressão brotli e gzip nos elementos estaticos (script para processamento + configuração do nginx)
+- [ ] fontes que não trancam a pagina
+- [ ] preload nas fontes colocando direto no head (muito interessante)
