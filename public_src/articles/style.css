@@ -197,7 +197,7 @@
     gap: calc(var(--padding_large) * 2 + 8px);
 
     @media (max-width: 767px) {
-      grid-template-columns: repeat(auto-fit, minmax(132px, max-content));
+      grid-template-columns: repeat(auto-fit, minmax(81px, max-content));
       gap: calc(var(--padding_large) + 8px);
     }
 
@@ -217,12 +217,10 @@
       height: 62px;
       width: 176px;
 
-      @media (max-width: 767px) {
-        /* height: 31px; */
-        /* width: 88px; */
-        height: 46.5px;
-        width: 132px;
-      }
+      box-sizing: content-box;
+
+      /* height: 31px; */
+      /* width: 88px; */
 
       image-rendering: pixelated;
       border: var(--big_border);
@@ -230,6 +228,16 @@
       background-color: var(--background-color);
 
       margin-bottom: var(--margin_large);
+
+      @media (max-width: 767px) {
+        /* height: 46.5px; */
+        /* width: 132px; */
+        height: 31px;
+        width: 88px;
+
+        box-shadow: var(--medium_box_shadow);
+      }
+
     }
 
     p {
