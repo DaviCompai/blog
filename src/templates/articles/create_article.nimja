@@ -41,7 +41,7 @@
 
       <label for="language">Lingua</label>
       <select name="language" id="language" required>
-        
+
         {% for (language_display,language_id) in languages %}
           <option value="{{language_id}}">{{language_display}}</option>
         {% endfor %}

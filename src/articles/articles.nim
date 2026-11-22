@@ -1,4 +1,4 @@
-import std/[json, options,htmlparser,xmltree,times,sysrand, strutils,base64]
+import std/[json, options,htmlparser,xmltree,times,sysrand, strutils,base64,sets]
 
 import mummy, mummy/routers
 import mummy_utils
@@ -15,11 +15,16 @@ import ../utilities/utils
 
 var language = ""
 
-proc renderArticlesPage(title:string = "Davi Compai's Blog",language:string = "pt-br"): string =
+proc renderArticlesPage(languages:seq[tuple[language_display: string,language_id: int,language_name: string]],accepted_languages: Hashset[string],title:string = "Davi Compai's Blog",language:string = "pt-br"): string =
   compiletemplatefile("articles/index.nimja",basedir = getscriptdir() / "../templates")
 
 proc showArticlesPage*(request: Request) =
-  resp renderArticlesPage()
+  var languages: seq[tuple[language_display: string, language_id: int,language_name: string]] = @[]
+  var accepted_languages: Hashset[string] = getacceptedlanguages(request.headers["Accept-Language"])
+
+  for row in db.iterate("SELECT concat(name,'-',country),id,name FROM languages"):
+    languages.add(row.unpack((string, int,string)))
+  resp renderArticlesPage(languages,accepted_languages)
 
 proc renderMakePostPage(languages:seq[tuple[language_display: string,language_id: int]],title:string = "Criar post",language:string = "pt-br"): string =
   compiletemplatefile("articles/create_article.nimja",basedir = getscriptdir() / "../templates")

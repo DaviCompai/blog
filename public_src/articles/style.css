@@ -77,6 +77,49 @@
   main {
     display: block;
 
+    #languages_selected {
+      background-color: var(--background-color);
+      box-shadow: var(--big_box_shadow);
+      border: var(--big_border);
+
+      margin-bottom: 45px;
+
+      display: flex;
+      align-items: stretch;
+      align-content: stretch;
+
+      label {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-content: center;
+
+        /* pointer-events: none; */
+        cursor: pointer;
+
+        &:not(:last-child) {
+          border-right: var(--big_border);
+        }
+
+        &:has(input[type="checkbox"]:checked) {
+          background-color: var(--accent-color);
+        }
+
+        input[type="checkbox"] {
+          width: 100%;
+          height: 100%;
+          /* Reset default browser styling */
+          appearance: none;
+          -webkit-appearance: none;
+          margin: 0;
+          box-shadow: none;
+          border: none;
+
+        }
+
+      }
+    }
+
     &>a {
       display: flex;
       flex-direction: column;

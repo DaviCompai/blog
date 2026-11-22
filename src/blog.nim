@@ -37,6 +37,9 @@ proc markdownToHtmlTest(request: Request) {.gcsafe.}=
 
   resp html
 
+proc showAcceptLang(request: Request) =
+  resp request.headers["Accept-Language"]
+
 proc renderIndexMarkdownToHtml(): string =
   compileTemplateFile("templates/index.nimja", baseDir = getScriptDir())
 
@@ -44,8 +47,9 @@ proc markdownToHtmlTestGet(request: Request) =
   resp renderIndexMarkdownToHtml()
 
 var router: Router
-router.post("/markdown",markdownToHtmlTest)
-router.get("/markdown", markdownToHtmlTestGet)
+# router.post("/markdown",markdownToHtmlTest)
+# router.get("/markdown", markdownToHtmlTestGet)
+router.get("/showAcceptLang",showAcceptLang)
 router.get("/",showArticlesPage)
 router.get("/create",showMakePostPage)
 router.post("/create",PostArticle)

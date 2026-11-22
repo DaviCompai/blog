@@ -14,6 +14,17 @@
 
 {% block content %}
 
+
+  <div id="languages_selected">
+    {% for (language_display,language_id,language_name) in languages %}
+
+      <label>
+        <input type="checkbox" value="{{language_id}}" {{ if language_name in accepted_languages: "checked" else: ""}}>{{language_display}}
+      </label>
+
+    {% endfor %}
+  </div>
+
   {% for row in db.iterate("SELECT title,content_pure,slug FROM posts ORDER BY date_made desc;") %}
 
   <a href="{{row[2].strVal}}">
