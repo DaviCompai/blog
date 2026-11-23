@@ -77,7 +77,7 @@
   main {
     display: block;
 
-    #languages_selected {
+    #languages_selected_wrapper {
       background-color: var(--background-color);
       box-shadow: var(--big_box_shadow);
       border: var(--big_border);
@@ -87,33 +87,57 @@
       display: flex;
       align-items: stretch;
       align-content: stretch;
+      flex-direction: column;
 
-      label {
-        width: 100%;
-        height: 100%;
-        display: grid;
-        place-content: center;
+      h2 {
+        text-align: center;
+        padding: var(--padding_small);
+      }
 
-        /* pointer-events: none; */
-        cursor: pointer;
+      #languages_selected {
 
-        &:not(:last-child) {
-          border-right: var(--big_border);
+        display: flex;
+        align-items: stretch;
+        align-content: stretch;
+
+        @media (width <=768px) {
+          flex-direction: column;
         }
 
-        &:has(input[type="checkbox"]:checked) {
-          background-color: var(--accent-color);
-        }
-
-        input[type="checkbox"] {
+        label {
           width: 100%;
           height: 100%;
-          /* Reset default browser styling */
-          appearance: none;
-          -webkit-appearance: none;
-          margin: 0;
-          box-shadow: none;
-          border: none;
+          display: grid;
+          place-content: center;
+
+          /* pointer-events: none; */
+          cursor: pointer;
+
+          border-top: var(--big_border);
+
+          &:not(:last-child) {
+            border-right: var(--big_border);
+
+            @media (width <=768px) {
+              border-right: none;
+            }
+          }
+
+          &:has(input[type="checkbox"]:checked) {
+            background-color: var(--accent-color);
+          }
+
+          input[type="checkbox"] {
+            width: 100%;
+            height: 100%;
+            /* Reset default browser styling */
+            appearance: none;
+            -webkit-appearance: none;
+            margin: 0;
+            box-shadow: none;
+            border: none;
+
+          }
 
         }
 

@@ -4,6 +4,7 @@
   <link href="https://static.davicompai.com/reset.css" rel="stylesheet">
   <link href="https://static.davicompai.com/ifBrutal.css" rel="stylesheet">
   <link href="/articles/style.css" rel="stylesheet">
+  <script src="/articles/lang_choice.js" defer></script>
 {% endblock %}
 
 
@@ -15,19 +16,22 @@
 {% block content %}
 
 
-  <div id="languages_selected">
-    {% for (language_display,language_id,language_name) in languages %}
+  <div id="languages_selected_wrapper">
+    <h2>Preferred language</h2>
+    <div id="languages_selected">
+      {% for (language_display,language_id,language_name) in languages %}
 
-      <label>
-        <input type="checkbox" value="{{language_id}}" {{ if language_name in accepted_languages: "checked" else: ""}}>{{language_display}}
-      </label>
+        <label>
+          <input type="checkbox" value="{{language_id}}" {{ if language_name in accepted_languages: "checked" else: ""}}>{{language_display}}
+        </label>
 
-    {% endfor %}
+      {% endfor %}
+    </div>
   </div>
 
-  {% for row in db.iterate("SELECT title,content_pure,slug FROM posts ORDER BY date_made desc;") %}
+  {% for row in db.iterate("SELECT title,content_pure,slug,language_id FROM posts ORDER BY date_made desc;") %}
 
-  <a href="{{row[2].strVal}}">
+  <a href="{{row[2].strVal}}" data-language="{{$row[3].intVal}}">
     <article>
       <div>
         <h2>{{removeDiacritics(row[0].strVal)}}</h2>

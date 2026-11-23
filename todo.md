@@ -8,13 +8,22 @@
 
 # MELHORIAS
 
+- [x] adicionar filtragem por lingua + forma de identificar cada lingua
+
+- [ ] fazer objetos no lugar das tuplas longas atuais, padronizar uso do lang
+
+- [ ] fazer o site mudar de lingua de acordo com a opção do usúario
+
+- [ ] adicionar "escrito em:"
+- [ ] adicionar em "editado em:"
+- [ ] fazer com que o "editado em" tenha a linguagem definida pela linguagem da página, fazer isso puxar da db para ser mais expansivo
+
 - [ ] adicionar pesquisa de artigos
 - [ ] usar virtual table fts5 para o texto e o titulo na pesquisa
 - [ ] adicionar tags a artigos
 - [ ] considerar tentar diminuir o tamanho do easy mde ou substituilo (usa 320~ kbs)
 - [ ] tentar mover o easy mde para o servidor local
 - [ ] adicionar suporte a receber imagens
-- [ ] adicionar filtragem por lingua + forma de identificar cada lingua
 - [ ] compressão brotli e gzip nos elementos estaticos (script para processamento + configuração do nginx)
 - [ ] fontes que não trancam a pagina
 - [ ] preload nas fontes colocando direto no head (muito interessante)
