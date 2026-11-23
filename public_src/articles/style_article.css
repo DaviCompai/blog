@@ -13,6 +13,15 @@
   }
 
   body {
+    header {
+      h1 {
+        font-family: 'PixelScript';
+        font-family: 'boldpixels';
+      }
+    }
+  }
+
+  body {
 
     main,
     header,
