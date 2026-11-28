@@ -12,7 +12,7 @@
 
 - [ ] investigate possible broken layout that escapes main somehow and breaks footer
 
-- [ ] fazer objetos no lugar das tuplas longas atuais, padronizar uso do lang
+- [x] fazer objetos no lugar das tuplas longas atuais, padronizar uso do lang
 
 - [ ] fazer o site mudar de lingua de acordo com a opção do usúario
 

@@ -13,29 +13,25 @@ import tiny_sqlite
 
 import ../utilities/utils
 
-var language = ""
+import types
 
-proc renderArticlesPage(languages:seq[tuple[language_display: string,language_id: int,language_name: string]],accepted_languages: Hashset[string],title:string = "Davi Compai's Blog",language:string = "pt-br"): string =
+proc renderArticlesPage(languages: Languages,accepted_languages: Hashset[string],title:string = "Davi Compai's Blog",language:string = "pt-br"): string =
   compiletemplatefile("articles/index.nimja",basedir = getscriptdir() / "../templates")
 
 proc showArticlesPage*(request: Request) =
-  var languages: seq[tuple[language_display: string, language_id: int,language_name: string]] = @[]
+  var languages: Languages = initLanguages()
   var accepted_languages: Hashset[string] = getacceptedlanguages(request.headers["Accept-Language"])
 
-  for row in db.iterate("SELECT concat(name,'-',country),id,name FROM languages"):
-    languages.add(row.unpack((string, int,string)))
   resp renderArticlesPage(languages,accepted_languages)
 
-proc renderMakePostPage(languages:seq[tuple[language_display: string,language_id: int]],title:string = "Criar post",language:string = "pt-br"): string =
+proc renderMakePostPage(languages: Languages,title:string = "Criar post",language:string = "pt-br"): string =
   compiletemplatefile("articles/create_article.nimja",basedir = getscriptdir() / "../templates")
 
 proc showMakePostPage*(request: Request) =
-  var languages: seq[tuple[language_display: string, language_id: int]] = @[]
+  var languages: Languages = initLanguages()
 
   if not isLogged(request):
     redirect("/login")
-  for row in db.iterate("SELECT concat(name,'-',country),id FROM languages"):
-    languages.add(row.unpack((string, int)))
   resp renderMakePostPage(languages)
 
 proc PostArticle*(request: Request) =
@@ -98,7 +94,7 @@ proc getArticle*(request:Request) =
   let article_info = db.one("""
   SELECT posts.title,
         posts.content_html,
-        concat(l.name,'-',l.country) AS language
+        concat(l.language,'-',l.country) AS language
   FROM posts
   join languages l on posts.language_id = l.id
   WHERE slug = ?;

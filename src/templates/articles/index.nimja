@@ -19,10 +19,10 @@
   <div id="languages_selected_wrapper">
     <h2>Preferred language</h2>
     <div id="languages_selected">
-      {% for (language_display,language_id,language_name) in languages %}
+      {% for lang in languages %}
 
         <label>
-          <input type="checkbox" value="{{language_id}}" {{ if language_name in accepted_languages: "checked" else: ""}}>{{language_display}}
+          <input type="checkbox" value="{{lang.id}}" {{ if lang.language in accepted_languages: "checked" else: ""}}>{{lang.display}}
         </label>
 
       {% endfor %}

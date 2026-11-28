@@ -62,7 +62,7 @@ VALUES
 SELECT title,content_html FROM posts ORDER BY date_made desc;
 
 -- pegar nome completo da lingua e o id
-SELECT concat(name,'-',country),id FROM languages;
+SELECT concat(language,'-',country),id FROM languages;
 
 insert into languages (name,country)
 values
@@ -73,3 +73,5 @@ values
 SELECT code FROM auth_codes WHERE user = ?;
 
 delete from posts where 1+1;
+
+alter table languages RENAME column name to "language";

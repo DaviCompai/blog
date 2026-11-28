@@ -1,12 +1,12 @@
 CREATE TABLE languages (
   id INTEGER PRIMARY KEY,
 --     formato iso 639-1
-  name TEXT NOT NULL,
+  language TEXT NOT NULL,
 --     formato iso 3166-1
   country TEXT NOT NULL
 );
 
-insert into languages (name,country)
+insert into languages (language,country)
 values
   ('pt','br'),
   ('en','us')
